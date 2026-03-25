@@ -1,0 +1,17 @@
+package com.codurance.lsp;
+
+public abstract class Vehicle {
+    private boolean engineStarted = false;
+
+    public void startEngine() {
+        this.engineStarted = true;
+    }
+
+    public void stopEngine() {
+        this.engineStarted = false;
+    }
+
+    public boolean engineIsStarted() {
+        return engineStarted;
+    }
+}
