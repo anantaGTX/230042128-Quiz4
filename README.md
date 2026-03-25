@@ -1,22 +1,17 @@
-# SOLID design principles
+SOLID Principles Refactoring — Java
+A refactoring exercise applying all five SOLID design principles to poorly structured Java code.
 
-This repository contains examples that violate the SOLID principles:
+S — Single Responsibility Principle
+AccountService was handling deposits, withdrawals, statement formatting, and printing all at once. Split into three focused classes: AccountService (account operations only), StatementPrinter (output orchestration), and StatementFormatter (date/number/line formatting).
 
-- Single Responsibility Principle: Every class should have a single responsibility. A class should have one, and only
- one, reason to change. 
+O — Open/Closed Principle
+Employee.payAmount() used a switch on EmployeeType, requiring modification every time a new type was added. Replaced with an abstract Employee base class and concrete subclasses Engineer and Manager, each owning their own payAmount() logic. New types are added by extension, not modification.
 
-- Open/Closed Principle: You should be able to extend a classes behavior, without modifying it. Software entities 
-should be open for extension, but closed for modification.
+L — Liskov Substitution Principle
+ElectricCar and PetrolCar both extended Vehicle, which forced each to throw UnsupportedOperationException for methods they don't support. Removed the abstract methods from Vehicle and introduced two capability interfaces — Refuelable and Chargeable — so each class only implements what it genuinely supports. FillingStation now accepts interfaces directly, eliminating all instanceof checks.
 
-- Liskov Substitution Principle: Derived classes must be substitutable for their base classes. Functions that use references to base classes must be able to use objects of derived classes without knowing it.
+I — Interface Segregation Principle
+A single fat Animal interface forced Dog to implement fly() and Bird to implement bark(). Split into three lean interfaces — Runnable, Flyable, and Barkable — so each class only implements the capabilities it actually has.
 
-- Interface Segregation Principle: Make fine grained interfaces that are client specific. Clients should not be 
-forced to depend on interfaces they do not use.
-
-- Dependency Inversion Principle: Depend on abstractions, not on concretions. High-level modules should not depend on
- low-level modules. Both should depend on abstractions.   Abstractions should not depend on details. Details should 
- depend on abstractions.
-
-The objective is modify each of the examples in order to not violate the corresponding SOLID principle.
-
-## You can see solution adopted to every problem in a separated branch.
+D — Dependency Inversion Principle
+BirthdayGreeter instantiated EmailSender directly inside its method and depended on the concrete Clock class. Introduced IEmailSender and IClock interfaces and injected both through the constructor. The high-level BirthdayGreeter now depends entirely on abstractions, making it fully testable and swappable without touching production code.
